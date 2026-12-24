@@ -6,8 +6,10 @@ import { areaGroups, type Area, type Entry } from "@/lib/content"
 
 export function WorkIndex({ items }: { items: Entry[] }) {
   const [area, setArea] = useState<Area | null>(null)
+  const [open, setOpen] = useState<string | null>(null)
   const shown = area ? items.filter((e) => e.areas.includes(area)) : items
   const count = (a: Area) => items.filter((e) => e.areas.includes(a)).length
+  const openGroup = areaGroups.find((g) => g.group === open)
 
   const chip = (on: boolean) =>
     `border px-2.5 py-1 font-mono text-[0.72rem] transition-colors ${
@@ -16,30 +18,55 @@ export function WorkIndex({ items }: { items: Entry[] }) {
 
   return (
     <div>
-      <div role="group" aria-label="Filter by area" className="mb-10 space-y-3 border-y border-rule py-5">
-        <div className="flex items-baseline gap-4">
-          <span className="label w-20 shrink-0">Show</span>
-          <button type="button" aria-pressed={area === null} onClick={() => setArea(null)} className={chip(area === null)}>
+      <div className="border-t border-rule py-4">
+        <div role="group" aria-label="Filter by area" className="flex flex-wrap items-center gap-2">
+          <span className="label mr-2">Filter</span>
+          <button
+            type="button"
+            aria-pressed={area === null}
+            onClick={() => {
+              setArea(null)
+              setOpen(null)
+            }}
+            className={chip(area === null)}
+          >
             Everything <span className={area === null ? "text-ink/70" : "text-paper-faint"}>{items.length}</span>
           </button>
+          {areaGroups.map((g) => {
+            const picked = area && (g.areas as readonly string[]).includes(area) ? area : null
+            const isOpen = open === g.group
+            return (
+              <button
+                key={g.group}
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpen(isOpen ? null : g.group)}
+                className={`${chip(!!picked)} ${isOpen && !picked ? "border-paper-dim text-paper" : ""}`}
+              >
+                {g.group}
+                {picked && <span className="text-ink/80"> · {picked}</span>}
+                <span aria-hidden className="ml-1.5 inline-block transition-transform" style={{ transform: isOpen ? "rotate(180deg)" : "none" }}>
+                  ▾
+                </span>
+              </button>
+            )
+          })}
         </div>
-        {areaGroups.map((g) => (
-          <div key={g.group} className="flex items-baseline gap-4">
-            <span className="label w-20 shrink-0">{g.group}</span>
-            <div className="flex flex-wrap gap-2">
-              {g.areas
-                .filter((a) => count(a) > 0)
-                .map((a) => {
-                  const on = area === a
-                  return (
-                    <button key={a} type="button" aria-pressed={on} onClick={() => setArea(on ? null : a)} className={chip(on)}>
-                      {a} <span className={on ? "text-ink/70" : "text-paper-faint"}>{count(a)}</span>
-                    </button>
-                  )
-                })}
-            </div>
+
+        {openGroup && (
+          <div className="mt-3 flex flex-wrap gap-2 border-t border-rule pt-3 sm:pl-[4.6rem]">
+            {openGroup.areas
+              .filter((a) => count(a) > 0)
+              .map((a) => {
+                const on = area === a
+                return (
+                  <button key={a} type="button" aria-pressed={on} onClick={() => setArea(on ? null : a)} className={chip(on)}>
+                    {a} <span className={on ? "text-ink/70" : "text-paper-faint"}>{count(a)}</span>
+                  </button>
+                )
+              })}
           </div>
-        ))}
+        )}
       </div>
 
       <ol className="m-0 list-none border-t border-rule p-0">
