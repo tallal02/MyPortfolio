@@ -30,7 +30,7 @@ export function Hero() {
   return (
     <section className="pb-28 pt-20 sm:pt-28">
       <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-paper-faint">
-        <span>Dortmund, Germany</span>
+        <span>NRW, Germany (Open to Relocation)</span>
         <span className="hidden text-rule-strong sm:inline">·</span>
         <Status />
       </p>

@@ -48,7 +48,7 @@ export const person = {
   shortName: "Tallal Eatazaz",
   role: "AI Engineer",
   study: "M.Sc. Data Science, TU Dortmund",
-  location: "Dortmund, Germany",
+  location: "NRW, Germany (Open to Relocation)",
   email: "mmtallal@gmail.com",
   linkedin: "https://www.linkedin.com/in/muhammad-tallal-eatazaz-",
   github: "https://github.com/tallal02",
@@ -598,7 +598,7 @@ export const education = [
     school: "Technische Universität Dortmund",
     degree: "M.Sc. Data Science",
     period: "Apr 2026 – Sep 2028 (expected)",
-    location: "Dortmund, Germany",
+    location: "NRW, Germany (Open to Relocation)",
     note: "Building stronger mathematical and statistical foundations on top of professional AI and software work.",
     areas: [
       "Statistical theory", "Statistical inference", "Probability theory", "Decision theory",
