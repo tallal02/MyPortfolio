@@ -2,34 +2,44 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { laneLabel, type Entry, type Lane } from "@/lib/content"
-
-const filters: (Lane | "all")[] = ["all", "ai", "software", "data"]
+import { areaGroups, type Area, type Entry } from "@/lib/content"
 
 export function WorkIndex({ items }: { items: Entry[] }) {
-  const [lane, setLane] = useState<Lane | "all">("all")
-  const shown = lane === "all" ? items : items.filter((e) => e.lanes.includes(lane))
-  const count = (l: Lane | "all") => (l === "all" ? items.length : items.filter((e) => e.lanes.includes(l)).length)
+  const [area, setArea] = useState<Area | null>(null)
+  const shown = area ? items.filter((e) => e.areas.includes(area)) : items
+  const count = (a: Area) => items.filter((e) => e.areas.includes(a)).length
+
+  const chip = (on: boolean) =>
+    `border px-2.5 py-1 font-mono text-[0.72rem] transition-colors ${
+      on ? "border-ember bg-ember text-ink" : "border-rule-strong text-paper-dim hover:border-paper-dim hover:text-paper"
+    }`
 
   return (
     <div>
-      <div role="group" aria-label="Filter by kind of work" className="mb-8 flex flex-wrap gap-2">
-        {filters.map((f) => {
-          const on = f === lane
-          return (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={on}
-              onClick={() => setLane(f)}
-              className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
-                on ? "border-ember bg-ember text-ink" : "border-rule-strong text-paper-dim hover:border-paper-dim hover:text-paper"
-              }`}
-            >
-              {f === "all" ? "Everything" : laneLabel[f]} <span className={on ? "text-ink/70" : "text-paper-faint"}>{count(f)}</span>
-            </button>
-          )
-        })}
+      <div role="group" aria-label="Filter by area" className="mb-10 space-y-3 border-y border-rule py-5">
+        <div className="flex items-baseline gap-4">
+          <span className="label w-20 shrink-0">Show</span>
+          <button type="button" aria-pressed={area === null} onClick={() => setArea(null)} className={chip(area === null)}>
+            Everything <span className={area === null ? "text-ink/70" : "text-paper-faint"}>{items.length}</span>
+          </button>
+        </div>
+        {areaGroups.map((g) => (
+          <div key={g.group} className="flex items-baseline gap-4">
+            <span className="label w-20 shrink-0">{g.group}</span>
+            <div className="flex flex-wrap gap-2">
+              {g.areas
+                .filter((a) => count(a) > 0)
+                .map((a) => {
+                  const on = area === a
+                  return (
+                    <button key={a} type="button" aria-pressed={on} onClick={() => setArea(on ? null : a)} className={chip(on)}>
+                      {a} <span className={on ? "text-ink/70" : "text-paper-faint"}>{count(a)}</span>
+                    </button>
+                  )
+                })}
+            </div>
+          </div>
+        ))}
       </div>
 
       <ol className="m-0 list-none border-t border-rule p-0">
@@ -44,8 +54,10 @@ export function WorkIndex({ items }: { items: Entry[] }) {
               </span>
               <span className="flex flex-wrap content-start gap-x-3 gap-y-1 font-mono text-[0.7rem] text-paper-faint sm:col-span-3 sm:justify-end sm:pt-2 sm:text-right">
                 {e.period && <span className="w-full">{e.period}</span>}
-                {e.lanes.map((l) => (
-                  <span key={l}>{laneLabel[l]}</span>
+                {e.areas.map((a) => (
+                  <span key={a} className={a === area ? "text-ember" : undefined}>
+                    {a}
+                  </span>
                 ))}
               </span>
             </Link>

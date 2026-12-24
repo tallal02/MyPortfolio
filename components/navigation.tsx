@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { person } from "@/lib/content"
 
 const items = [
+  { name: "Home", href: "/" },
   { name: "Work", href: "/work" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
@@ -17,7 +18,7 @@ export function Navigation() {
 
   useEffect(() => setOpen(false), [pathname])
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`))
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-ink/90 backdrop-blur-sm">

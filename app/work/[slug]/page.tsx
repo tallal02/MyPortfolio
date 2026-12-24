@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { EntryFigure } from "@/components/figures"
-import { entries, getEntry, laneLabel, listed } from "@/lib/content"
+import { entries, getEntry, listed } from "@/lib/content"
 
 type Params = Promise<{ slug: string }>
 
@@ -49,8 +49,8 @@ export default async function EntryPage({ params }: { params: Params }) {
             </div>
           )}
           <div>
-            <dt className="label">Kind</dt>
-            <dd className="mt-1 text-paper">{e.lanes.map((l) => laneLabel[l]).join(", ")}</dd>
+            <dt className="label">Areas</dt>
+            <dd className="mt-1 text-paper">{e.areas.join(", ")}</dd>
           </div>
           {e.repo && (
             <div>

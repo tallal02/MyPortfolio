@@ -2,9 +2,7 @@ import Link from "next/link"
 import { EntryFigure } from "@/components/figures"
 import { SectionHeader } from "@/components/section-header"
 import { Hero } from "@/components/hero"
-import { featured, laneLabel, listed, person, work, type Lane } from "@/lib/content"
-
-const lanes: Lane[] = ["ai", "software", "data"]
+import { areaGroups, featured, listed, person, work } from "@/lib/content"
 
 export default function HomePage() {
   return (
@@ -113,34 +111,47 @@ export default function HomePage() {
         </ol>
       </section>
 
-      {/* ─────────── Range ─────────── */}
-      <section className="mt-32" aria-labelledby="range">
-        <SectionHeader n="03" id="range" title="Everything else" />
+      {/* ─────────── By area ─────────── */}
+      <section className="mt-32" aria-labelledby="areas">
+        <SectionHeader
+          n="03"
+          id="areas"
+          title="By area"
+          aside={
+            <Link href="/work" className="link">
+              Filter all work →
+            </Link>
+          }
+        />
         <p className="-mt-4 mb-10 max-w-prose text-paper-dim text-pretty">
-          AI is where I spend most of my time, but the work keeps needing software and data around it. Every project,
-          by the kind of work it is.
+          Most of my work is AI, and it needs software and data around it. Every project and role, indexed by what it
+          involved. Many appear more than once.
         </p>
-        <div className="grid gap-10 md:grid-cols-3">
-          {lanes.map((lane) => {
-            const items = listed.filter((e) => e.lanes[0] === lane)
-            return (
-              <div key={lane}>
-                <p className="label mb-3 border-b border-rule pb-3 text-paper-dim">
-                  {laneLabel[lane]} <span className="text-paper-faint">· {items.length}</span>
-                </p>
-                <ul className="m-0 list-none space-y-3 p-0">
-                  {items.map((e) => (
-                    <li key={e.slug}>
-                      <Link href={`/work/${e.slug}`} className="group block">
-                        <span className="text-paper transition-colors group-hover:text-ember">{e.title}</span>
-                        <span className="block text-xs text-paper-faint">{e.kind}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
+        <div className="space-y-12">
+          {areaGroups.map((g) => (
+            <div key={g.group}>
+              <p className="label mb-1 text-ember">{g.group}</p>
+              <dl className="m-0">
+                {g.areas.map((area) => {
+                  const items = listed.filter((e) => e.areas.includes(area))
+                  if (!items.length) return null
+                  return (
+                    <div key={area} className="grid gap-2 border-b border-rule py-4 sm:grid-cols-12 sm:gap-6">
+                      <dt className="text-paper sm:col-span-3">{area}</dt>
+                      <dd className="m-0 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.95rem] sm:col-span-9">
+                        {items.map((e) => (
+                          <Link key={e.slug} href={`/work/${e.slug}`} className="link text-paper-dim">
+                            {e.type === "work" ? e.kind.split(" · ")[1] : e.title}
+                            {e.type === "work" && <span className="ml-1.5 font-mono text-[0.65rem] text-paper-faint">WORK</span>}
+                          </Link>
+                        ))}
+                      </dd>
+                    </div>
+                  )
+                })}
+              </dl>
+            </div>
+          ))}
         </div>
       </section>
 

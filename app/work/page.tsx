@@ -13,7 +13,7 @@ export default function WorkPage() {
       <p className="label">Index</p>
       <h1 className="mt-4 font-serif text-[clamp(2.75rem,6vw,4.75rem)] leading-none text-paper">All work</h1>
       <p className="mb-12 mt-6 max-w-prose text-[1.05rem] leading-relaxed text-paper-dim text-pretty">
-        Jobs and projects, newest work first. Most of it is AI and machine learning; the rest is the software and data
+        Jobs and projects, newest work first. Most of it is AI; the rest is the software and data
         engineering that AI work keeps depending on. Each one has a full write-up.
       </p>
       <WorkIndex items={listed} />

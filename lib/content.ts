@@ -1,12 +1,19 @@
 // All site content lives here. Pages only read from this file.
 
-export type Lane = "ai" | "software" | "data"
+// Areas of work, grouped under three headings. An entry can belong to several.
+export const areaGroups = [
+  {
+    group: "AI",
+    areas: [
+      "LLMs & agents", "RAG", "NLP", "Generative AI", "Computer vision",
+      "Machine learning", "Deep learning", "Multimodal", "Explainable AI",
+    ],
+  },
+  { group: "Software", areas: ["Backend", "Full-stack", "Mobile", "Databases", "Security"] },
+  { group: "Data", areas: ["Data analysis", "Data visualisation"] },
+] as const
 
-export const laneLabel: Record<Lane, string> = {
-  ai: "AI & ML",
-  software: "Software",
-  data: "Data",
-}
+export type Area = (typeof areaGroups)[number]["areas"][number]
 
 export type FigureId = "agent-flow" | "infomorph-pipeline" | "soccer-pca" | "mask-metrics" | "nmt-architecture"
 
@@ -21,7 +28,7 @@ export type Entry = {
   kind: string
   period?: string
   location?: string
-  lanes: Lane[]
+  areas: Area[]
   /** 1–2 sentences used on cards and lists. */
   teaser: string
   overview: string[]
@@ -63,7 +70,7 @@ export const entries: Entry[] = [
     kind: "AI Engineer · Oak Street Technologies",
     period: "Dec 2025 – Nov 2026",
     location: "Islamabad, Pakistan · Full-time",
-    lanes: ["ai", "software"],
+    areas: ["LLMs & agents", "RAG", "Backend"],
     featured: 1,
     figure: "agent-flow",
     teaser:
@@ -174,7 +181,7 @@ export const entries: Entry[] = [
     kind: "AI Software Engineer · EUNOMATIX",
     period: "Aug 2025 – Dec 2025",
     location: "Austin, Texas · Remote",
-    lanes: ["software", "ai"],
+    areas: ["Backend", "Security"],
     teaser:
       "Python backend work on BrowserMon and Watchdog, a cybersecurity and browser-intelligence platform: threat detection, anomaly detection and automation.",
     overview: [
@@ -205,7 +212,7 @@ export const entries: Entry[] = [
     kind: "Cloud Application Development Intern · Systems Limited",
     period: "Jun 2023 – Aug 2023",
     location: "Islamabad, Pakistan · Internship",
-    lanes: ["data", "software"],
+    areas: ["Data visualisation", "Data analysis", "Full-stack", "Databases"],
     teaser:
       "Three cloud dashboards on React and SQL Server used by 100+ people, and a 30% cut in API response times.",
     overview: [
@@ -238,7 +245,7 @@ export const entries: Entry[] = [
     kind: "Cybersecurity Intern · Datamatics Consulting",
     period: "Jul 2022 – Aug 2022",
     location: "Pakistan · Internship",
-    lanes: ["software"],
+    areas: ["Security"],
     teaser: "Security testing with Kali Linux and Python scripts that automated repetitive vulnerability-analysis work.",
     overview: ["My first professional role: hands-on information security, with Python used to take the repetitive parts out of the work."],
     sections: [
@@ -260,7 +267,7 @@ export const entries: Entry[] = [
     title: "Laboratory demonstrator",
     kind: "Lab Demonstrator · FAST-NUCES",
     location: "Islamabad, Pakistan",
-    lanes: ["software"],
+    areas: [],
     unlisted: true,
     teaser: "Lab support for Introduction to ICT and Computer Organisation & Assembly Language.",
     overview: [],
@@ -283,7 +290,7 @@ export const entries: Entry[] = [
     title: "InfoMorph",
     kind: "Bachelor's final year project · Multilingual news to narrated video",
     period: "2024 – 2025",
-    lanes: ["ai", "software"],
+    areas: ["NLP", "Generative AI", "Full-stack", "Backend"],
     featured: 2,
     figure: "infomorph-pipeline",
     repo: "https://github.com/tallal02/InfoMorph",
@@ -326,7 +333,7 @@ export const entries: Entry[] = [
     type: "project",
     title: "Soccer video analysis",
     kind: "Computer vision · Temporal event detection and player tracking",
-    lanes: ["ai", "data"],
+    areas: ["Computer vision", "Deep learning", "Data analysis"],
     featured: 3,
     figure: "soccer-pca",
     teaser:
@@ -371,7 +378,7 @@ export const entries: Entry[] = [
     type: "project",
     title: "Face mask detection with explanations",
     kind: "Computer vision · Transfer learning and explainable AI",
-    lanes: ["ai", "data"],
+    areas: ["Computer vision", "Deep learning", "Explainable AI", "Data analysis"],
     featured: 4,
     figure: "mask-metrics",
     teaser:
@@ -412,7 +419,7 @@ export const entries: Entry[] = [
     title: "Urdu-to-English neural translator",
     kind: "NLP · Sequence-to-sequence from first principles",
     period: "Nov – Dec 2024",
-    lanes: ["ai"],
+    areas: ["NLP", "Deep learning"],
     featured: 5,
     figure: "nmt-architecture",
     repo: "https://github.com/tallal02/Urdu2English-Translation-RNN",
@@ -446,7 +453,7 @@ export const entries: Entry[] = [
     type: "project",
     title: "English-to-Urdu machine translation",
     kind: "NLP · LSTM encoder–decoder",
-    lanes: ["ai"],
+    areas: ["NLP", "Deep learning"],
     teaser: "An LSTM encoder–decoder trained on 24,525 sentence pairs, reaching a BLEU-2 of 0.4207 on a 1,000-sample evaluation set.",
     overview: ["The companion to the Urdu-to-English translator, going the other way with a larger parallel corpus."],
     facts: [
@@ -472,7 +479,7 @@ export const entries: Entry[] = [
     type: "project",
     title: "Income classification from scratch",
     kind: "Machine learning · Preprocessing experiments",
-    lanes: ["data", "ai"],
+    areas: ["Machine learning", "Data analysis"],
     teaser:
       "Logistic regression and an SVM written in NumPy, run across four preprocessing pipelines to see how much data preparation moves the result.",
     overview: [
@@ -503,7 +510,7 @@ export const entries: Entry[] = [
     type: "project",
     title: "Multimodal hate speech detection",
     kind: "Multimodal ML · Text and image models on memes",
-    lanes: ["ai"],
+    areas: ["Multimodal", "NLP", "Computer vision", "Deep learning"],
     teaser: "Text models (LSTM, BERT) and image models (CNNs, ResNet50) compared on about 8,500 memes from the Hateful Memes dataset.",
     overview: ["Hateful memes are hard because the meaning sits between the picture and the caption. This project compared text-only and image-only approaches to see what each could catch."],
     facts: [{ value: "~8,500", label: "samples from the Hateful Memes dataset" }],
@@ -525,7 +532,7 @@ export const entries: Entry[] = [
     type: "project",
     title: "CNN image classifier: dogs vs. cats",
     kind: "Computer vision · Binary classification",
-    lanes: ["ai"],
+    areas: ["Computer vision", "Deep learning"],
     teaser: "A six-layer CNN in TensorFlow/Keras, used to study augmentation, dropout and generalisation through learning curves.",
     overview: ["A small, controlled project about why networks overfit and what helps."],
     facts: [{ value: "6", label: "layers in the network" }],
@@ -547,7 +554,7 @@ export const entries: Entry[] = [
     type: "project",
     title: "Flex Portal",
     kind: "Full-stack · Academic management system",
-    lanes: ["software", "data"],
+    areas: ["Full-stack", "Databases"],
     teaser: "A university management app on C#, ASP.NET and SQL Server, with a 14-table relational schema and role-based access.",
     overview: ["A database-first application: the schema came first, and the app was built around keeping related academic data consistent."],
     facts: [{ value: "14", label: "interconnected tables" }],
@@ -569,7 +576,7 @@ export const entries: Entry[] = [
     type: "project",
     title: "TA-LD Management System",
     kind: "Android · Task and schedule management",
-    lanes: ["software"],
+    areas: ["Mobile"],
     teaser: "A Kotlin Android app for teaching assistants and lab demonstrators, with Firebase sync and Room for offline use.",
     overview: ["Built for the people I worked alongside as a lab demonstrator: one place to manage tasks and schedules, online or off."],
     sections: [
