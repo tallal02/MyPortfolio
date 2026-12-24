@@ -1,33 +1,18 @@
-"use client"
-
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Home, ArrowLeft } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="text-center space-y-6">
-        <div className="space-y-2">
-          <h1 className="text-9xl font-bold text-gray-200 dark:text-gray-800">404</h1>
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">Page Not Found</h2>
-          <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto">
-            Sorry, the page you are looking for doesn't exist or has been moved.
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild>
-            <Link href="/">
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Link>
-          </Button>
-          <Button variant="outline" onClick={() => window.history.back()}>
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Go Back
-          </Button>
-        </div>
+    <div className="mx-auto max-w-page px-5 py-32 sm:px-8">
+      <p className="label">404</p>
+      <h1 className="mt-4 font-serif text-[clamp(2.75rem,6vw,4.5rem)] leading-none text-paper">Nothing here.</h1>
+      <p className="mt-6 text-paper-dim">The page may have moved when the site was rebuilt.</p>
+      <div className="mt-8 flex gap-6 text-sm">
+        <Link href="/" className="link">
+          Home
+        </Link>
+        <Link href="/work" className="link">
+          All work
+        </Link>
       </div>
     </div>
   )

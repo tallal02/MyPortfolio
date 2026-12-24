@@ -1,101 +1,77 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { ArrowUpRight, Menu } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { person } from "@/lib/content"
 
-const navigation = [
-  { name: "Home", href: "/" },
-  { name: "Experience", href: "/experience" },
-  { name: "Projects", href: "/projects" },
+const items = [
+  { name: "Work", href: "/work" },
+  { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ]
 
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => setOpen(false), [pathname])
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-8">
-          <Link
-            href="/"
-            className="group flex items-center gap-3 text-sm font-semibold tracking-normal text-zinc-50"
+    <header className="sticky top-0 z-40 border-b border-rule bg-ink/90 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-page items-center justify-between px-5 sm:px-8">
+        <Link href="/" className="font-serif text-[1.35rem] leading-none text-paper">
+          {person.shortName}
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-7 text-sm md:flex">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`transition-colors hover:text-paper ${isActive(item.href) ? "text-paper" : "text-paper-dim"}`}
+            >
+              {item.name}
+            </Link>
+          ))}
+          <a
+            href={`mailto:${person.email}`}
+            className="border border-rule-strong px-3 py-1.5 font-mono text-xs text-paper transition-colors hover:border-ember hover:text-ember"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-zinc-800 bg-zinc-900 font-mono text-[11px] text-emerald-300">
-              MT
-            </span>
-            <span>Muhammad Tallal</span>
-          </Link>
+            Email me
+          </a>
+        </nav>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-50",
-                  pathname === item.href && "bg-zinc-900 text-zinc-50",
-                )}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="hidden border-zinc-800 bg-zinc-950 text-zinc-50 hover:bg-zinc-900 hover:text-zinc-50 sm:inline-flex"
-          >
-            <a href="mailto:mmtallal@gmail.com">
-              mmtallal@gmail.com
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </Button>
-
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Open navigation menu"
-                className="text-zinc-300 hover:bg-zinc-900 hover:text-zinc-50"
-              >
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] border-zinc-800 bg-zinc-950 p-0 text-zinc-50">
-              <div className="border-b border-zinc-800 px-5 py-5">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">Navigation</p>
-              </div>
-              <nav className="flex flex-col p-3" aria-label="Mobile navigation">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className={cn(
-                      "rounded-md px-3 py-3 text-sm text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-50",
-                      pathname === item.href && "bg-zinc-900 text-zinc-50",
-                    )}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
-        </div>
+        <button
+          type="button"
+          className="font-mono text-xs uppercase tracking-label text-paper-dim md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
+
+      {open && (
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-rule px-5 pb-5 md:hidden">
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="block border-b border-rule py-3 font-serif text-2xl text-paper"
+            >
+              {item.name}
+            </Link>
+          ))}
+          <a href={`mailto:${person.email}`} className="mt-4 inline-block font-mono text-xs text-ember">
+            {person.email}
+          </a>
+        </nav>
+      )}
     </header>
   )
 }

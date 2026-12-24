@@ -1,67 +1,57 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { GeistMono } from "geist/font/mono"
-import { GeistSans } from "geist/font/sans"
+import { IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Sans, Instrument_Serif } from "next/font/google"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Toaster } from "@/components/ui/toaster"
+import { person } from "@/lib/content"
+
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" })
+const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans" })
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" })
+const alt = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-alt" })
+
+const description =
+  "AI engineer and M.Sc. Data Science student at TU Dortmund. LLM agents, retrieval pipelines, evaluation, and the software and data work around them."
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tallal-portfolio.vercel.app"),
+  metadataBase: new URL(person.site),
   title: {
-    default: "Muhammad Tallal Eatazaz - Production AI Engineer",
-    template: "%s - Muhammad Tallal Eatazaz",
+    default: `${person.name} · AI Engineer`,
+    template: `%s · ${person.shortName}`,
   },
-  description:
-    "Production AI engineer building reliable retrieval, translation, and evaluation systems for enterprise workflows.",
-  keywords: [
-    "Production AI Engineer",
-    "RAG",
-    "Retrieval Systems",
-    "LangSmith",
-    "Machine Learning Reliability",
-    "Translation Systems",
-    "React",
-    "Python",
-    "Next.js",
-  ],
-  authors: [{ name: "Muhammad Tallal Eatazaz" }],
-  creator: "Muhammad Tallal Eatazaz",
+  description,
+  keywords: ["AI Engineer", "Werkstudent", "HiWi", "Data Science", "TU Dortmund", "LLM agents", "RAG", "NL-to-SQL", "Python", "Machine Learning"],
+  authors: [{ name: person.name }],
+  creator: person.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://tallal-portfolio.vercel.app",
-    title: "Muhammad Tallal Eatazaz - Production AI Engineer",
-    description:
-      "Reliable retrieval, translation, and evaluation systems for enterprise AI workflows.",
-    siteName: "Muhammad Tallal Eatazaz Portfolio",
+    url: person.site,
+    title: `${person.name} · AI Engineer`,
+    description,
+    siteName: person.name,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Muhammad Tallal Eatazaz - Production AI Engineer",
-    description:
-      "Reliable retrieval, translation, and evaluation systems for enterprise AI workflows.",
-  },
+  twitter: { card: "summary_large_image", title: `${person.name} · AI Engineer`, description },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} ${GeistMono.variable} bg-background font-sans text-foreground antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          <div className="flex min-h-screen flex-col">
-            <Navigation />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <Toaster />
-        </ThemeProvider>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable} ${alt.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-3 focus:py-2"
+        >
+          Skip to content
+        </a>
+        <div className="flex min-h-screen flex-col">
+          <Navigation />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   )
